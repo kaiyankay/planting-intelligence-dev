@@ -1,12 +1,13 @@
 {
  "preview": "dev",
- "sourceCommit": "9cc90abb0df206f2db9eb0de9ffae7a2f236274c",
+ "sourceCommit": "73522450dae7ae96873c5caa4c1bfa3d6814ae59",
  "branch": "feature/scarfe-courtyard",
- "built": "2026-12-26T22:55:46.429Z",
+ "built": "2026-12-26T23:22:47.046Z",
  "pages": [
   "/",
   "/example/",
-  "/scarfe/"
+  "/scarfe/",
+  "/scarfe-example/"
  ],
  "leftOut": [
   "archive/v4.3 and its forwarding pages",
