@@ -1,1 +1,16 @@
-{"preview": "dev", "sourceCommit": "3761c7b646daa78fe513b8d5e69a540d911c6546", "branch": "feature/scarfe-courtyard", "built": "2026-12-26T20:51:38.595Z", "pages": ["/", "/example/", "/scarfe/"], "leftOut": ["archive/v4.3 and its forwarding pages", "about/media/PI_Film_Intro-05_v2.mp4"], "note": "A development preview, not the released site. It keeps its projects apart from the released site in this browser."}
+{
+ "preview": "dev",
+ "sourceCommit": "6e6b232b8b3791a3469ace1c0612579c28e68986",
+ "branch": "feature/scarfe-courtyard",
+ "built": "2026-12-26T22:20:23.825Z",
+ "pages": [
+  "/",
+  "/example/",
+  "/scarfe/"
+ ],
+ "leftOut": [
+  "archive/v4.3 and its forwarding pages",
+  "about/media/PI_Film_Intro-05_v2.mp4"
+ ],
+ "note": "A development preview, not the released site. It keeps its projects apart from the released site in this browser."
+}
