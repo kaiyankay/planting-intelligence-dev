@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-space="mainmall" data-preview="dev">
+<head>
+<meta name="robots" content="noindex">
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="assets/device.js"></script>
+<link rel="stylesheet" href="assets/device.css">
+<title>Planting Intelligence · UBC Main Mall Example</title>
+<meta name="description" content="A planting design tool on a real site, UBC Main Mall: from site analysis to a plant-by-plant layout, every choice traced to its source.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+/* the loading screen: painted before the code and the site model have arrived, gone when app.js marks #app ready (or failed).
+   Its line moves by transform only, so it keeps moving while the page is busy building the site. It is a span: an empty
+   <i> would make the browser fetch the italic font for nothing. */
+#boot { position: fixed; inset: 0; z-index: 60; background: #fff; color: #3B3F38; font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif; }
+#boot b { display: flex; align-items: center; height: 58px; padding: 0 28px; border-bottom: 1px solid #e0e4dc; font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
+#boot p { position: absolute; left: 0; right: 0; top: 38%; margin: 0; text-align: center; font-size: 13px; color: #677062; }
+#boot span { display: block; width: 168px; height: 2px; margin: 14px auto 0; overflow: hidden; background: #e3e7df; }
+#boot span::after { content: ''; display: block; width: 40%; height: 100%; background: #526e44; will-change: transform; animation: boot-line 1.3s ease-in-out infinite; }
+@keyframes boot-line { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { #boot span::after { animation: none; width: 100%; opacity: .35; } }
+#app:not([data-ready="0"]) ~ #boot { display: none; }
+</style>
+<!-- AI connection (Claude): OFFLINE SETUP. This page holds no key, no provider address and no model choice, and it makes no
+     request to any model. On 127.0.0.1 it may read the configuration status of the project's own local server (api/ai/health);
+     the public preview has no server at all. See docs/phase-02-2/API_SETUP.md -->
+<meta name="gp-assistant-endpoint" content="">
+<meta name="gp-assistant-model" content="">
+<link rel="stylesheet" href="src/site/app.css">
+<link rel="stylesheet" href="src/design/design.css">
+<link rel="stylesheet" href="src/mixui/mixui.css">
+<link rel="stylesheet" href="src/mixui/database.css">
+<link rel="stylesheet" href="src/community/community.css">
+<link rel="stylesheet" href="src/mixui/phase03.css">
+<link rel="stylesheet" href="src/compose/compose.css">
+<link rel="stylesheet" href="src/compose/bench.css">
+<link rel="stylesheet" href="src/project/project.css">
+<link rel="stylesheet" href="src/intro/intro.css">
+<link rel="stylesheet" href="src/overview/overview.css">
+<link rel="stylesheet" href="src/site/studio.css">
+<link rel="stylesheet" href="src/site/devices.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<link rel="modulepreload" href="src/site/app.js">
+<link rel="modulepreload" href="src/site/model.js">
+<link rel="modulepreload" href="src/site/scene.js">
+<link rel="modulepreload" href="src/site/sectionview.js">
+<link rel="modulepreload" href="src/site/style.js">
+<link rel="modulepreload" href="src/design/ui.js">
+<link rel="modulepreload" href="src/lib/select.js">
+<link rel="modulepreload" href="src/site/devices.js">
+<link rel="modulepreload" href="src/project/assembly.js">
+<link rel="modulepreload" href="src/project/seed.js">
+<link rel="modulepreload" href="src/project/space.js">
+<link rel="modulepreload" href="src/project/schemes.js">
+<link rel="modulepreload" href="src/project/sites.js">
+<link rel="modulepreload" href="src/design/panels.js">
+<link rel="modulepreload" href="src/site/analysis.js">
+<link rel="modulepreload" href="src/lib/geom.js">
+<link rel="modulepreload" href="vendor/three/three.module.js">
+<link rel="modulepreload" href="vendor/three/addons/controls/OrbitControls.js">
+<link rel="modulepreload" href="vendor/three/addons/lines/LineSegments2.js">
+<link rel="modulepreload" href="vendor/three/addons/lines/LineSegmentsGeometry.js">
+<link rel="modulepreload" href="vendor/three/addons/lines/LineMaterial.js">
+<link rel="modulepreload" href="src/site/trees.js">
+<link rel="modulepreload" href="src/project/example.js">
+<link rel="modulepreload" href="src/design/workspace.js">
+<link rel="modulepreload" href="src/design/cells.js">
+<link rel="modulepreload" href="src/design/geomops.js">
+<link rel="modulepreload" href="src/design/beds.js">
+<link rel="modulepreload" href="src/design/importers.js">
+<link rel="modulepreload" href="src/design/inspector.js">
+<link rel="modulepreload" href="src/mixui/mixui.js">
+<link rel="modulepreload" href="src/compose/compose.js">
+<link rel="modulepreload" href="src/design/aibar.js">
+<link rel="modulepreload" href="src/design/context.js">
+<link rel="modulepreload" href="src/design/suggest.js">
+<link rel="modulepreload" href="src/design/provider.js">
+<link rel="modulepreload" href="src/design/session.js">
+<link rel="modulepreload" href="src/design/aistate.js">
+<link rel="modulepreload" href="src/design/contract.js">
+<link rel="modulepreload" href="src/design/camera.js">
+<link rel="modulepreload" href="src/design/state.js">
+<link rel="modulepreload" href="src/design/assistant.js">
+<link rel="modulepreload" href="src/project/project.js">
+<link rel="modulepreload" href="src/project/conditions.js">
+<link rel="modulepreload" href="src/project/spatial.js">
+<link rel="modulepreload" href="src/project/layers.js">
+<link rel="modulepreload" href="src/project/flow.js">
+<link rel="modulepreload" href="src/overview/overview.js">
+<link rel="modulepreload" href="src/intro/intro.js">
+<link rel="modulepreload" href="src/project/sitesetup.js">
+<link rel="modulepreload" href="src/site/touch.js">
+<link rel="modulepreload" href="src/site/assembly.js">
+<link rel="modulepreload" href="src/design/fields.js">
+<link rel="modulepreload" href="vendor/three/three.core.js">
+<link rel="modulepreload" href="src/design/overlay.js">
+<link rel="modulepreload" href="vendor/polygon-clipping/polygon-clipping.esm.js">
+<link rel="modulepreload" href="src/mix/plantref.js">
+<link rel="modulepreload" href="src/mix/index.js">
+<link rel="modulepreload" href="src/mixui/forms.js">
+<link rel="modulepreload" href="src/mixui/live.js">
+<link rel="modulepreload" href="src/mixui/r31.js">
+<link rel="modulepreload" href="src/mixui/trace.js">
+<link rel="modulepreload" href="src/compose/shared.js">
+<link rel="modulepreload" href="src/mix/candidates.js">
+<link rel="modulepreload" href="src/mix/prefs.js">
+<link rel="modulepreload" href="src/mix/assist.js">
+<link rel="modulepreload" href="src/mixui/recipe.js">
+<link rel="modulepreload" href="src/place/index.js">
+<link rel="modulepreload" href="src/compose/plants3d.js">
+<link rel="modulepreload" href="src/compose/demo.js">
+<link rel="modulepreload" href="src/compose/paint.js">
+<link rel="modulepreload" href="src/compose/readiness.js">
+<link rel="modulepreload" href="src/compose/workbench.js">
+<link rel="modulepreload" href="src/compose/assist.js">
+<link rel="modulepreload" href="src/compose/edit.js">
+<link rel="modulepreload" href="src/compose/popover.js">
+<link rel="modulepreload" href="src/compose/brush.js">
+<link rel="modulepreload" href="src/compose/cplan.js">
+<link rel="modulepreload" href="src/compose/bench.js">
+<link rel="modulepreload" href="src/project/brief.js">
+<link rel="modulepreload" href="src/mix/facts.js">
+<link rel="modulepreload" href="src/plantgeo/renderer.js">
+<link rel="modulepreload" href="src/plantgeo/species.js">
+<link rel="modulepreload" href="src/overview/tour.js">
+<link rel="modulepreload" href="src/overview/review.js">
+<link rel="modulepreload" href="vendor/polygon-clipping/splaytree.esm.js">
+<link rel="modulepreload" href="vendor/polygon-clipping/robust-predicates.esm.js">
+<link rel="modulepreload" href="src/mix/store.js">
+<link rel="modulepreload" href="src/mix/region.js">
+<link rel="modulepreload" href="src/mix/session.js">
+<link rel="modulepreload" href="src/mix/util.js">
+<link rel="modulepreload" href="src/mix/context.js">
+<link rel="modulepreload" href="src/mix/niche.js">
+<link rel="modulepreload" href="src/mix/intent.js">
+<link rel="modulepreload" href="src/mix/retrieve.js">
+<link rel="modulepreload" href="src/mix/member.js">
+<link rel="modulepreload" href="src/mix/compose.js">
+<link rel="modulepreload" href="src/mix/validate.js">
+<link rel="modulepreload" href="src/mix/views.js">
+<link rel="modulepreload" href="src/mix/edit.js">
+<link rel="modulepreload" href="src/mix/schema.js">
+<link rel="modulepreload" href="src/mix/palette.js">
+<link rel="modulepreload" href="src/mix/placement.js">
+<link rel="modulepreload" href="src/mix/tools.js">
+<link rel="modulepreload" href="src/mix/shape.js">
+<link rel="modulepreload" href="src/mix/proposal.js">
+<link rel="modulepreload" href="src/mix/enrich.js">
+<link rel="modulepreload" href="src/mix/prompt.js">
+<link rel="modulepreload" href="src/mix/review.js">
+<link rel="modulepreload" href="src/community/sample.js">
+<link rel="modulepreload" href="src/community/drawing.js">
+<link rel="modulepreload" href="src/place/geometry.js">
+<link rel="modulepreload" href="src/place/environment.js">
+<link rel="modulepreload" href="src/place/solvers.js">
+<link rel="modulepreload" href="src/place/assignment.js">
+<link rel="modulepreload" href="src/place/verify.js">
+<link rel="modulepreload" href="src/place/project.js">
+<link rel="modulepreload" href="src/place/estimate.js">
+<link rel="modulepreload" href="src/overview/landforms.js">
+<link rel="modulepreload" href="src/community/plan.js">
+<link rel="modulepreload" href="src/community/palette.js">
+<link rel="modulepreload" href="src/plantgeo/forms.js">
+<link rel="modulepreload" href="src/plantgeo/build.js">
+<link rel="modulepreload" href="src/overview/stats.js">
+<link rel="modulepreload" href="src/plantgeo/woody.js">
+<link rel="preload" href="data/main-mall/v1.1/site.json" as="fetch" crossorigin>
+<link rel="preload" href="data/main-mall/terrain.bin" as="fetch" crossorigin>
+<link rel="preload" href="data/main-mall/sun.bin" as="fetch" crossorigin>
+</head>
+<body>
+<div id="app" data-view="axo" data-ready="0">
+  <div id="stage">
+    <canvas id="c3d" aria-label="Site model"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="handles"></div>
+  </div>
+  <section id="sectionPane" aria-label="Section" hidden>
+    <div id="sectionBar"></div>
+    <svg id="sectionSvg" role="img" aria-label="Section drawing"></svg>
+  </section>
+
+  <header id="title">
+    <h1>Planting Intelligence</h1>
+    <p>UBC Main Mall · Existing site</p>
+  </header>
+  <nav id="views" role="tablist" aria-label="View"></nav>
+  <div id="tools">
+    <button id="btnLayers" aria-expanded="false" aria-controls="layers" title="Display options: emphasis, tree crowns, environment layers of the site model">Display</button>
+    <button id="btnFit" title="Fit the selection, or the whole site (F)">Fit</button>
+    <button id="btnReset" title="Existing site: default layers and camera (R)">Reset</button>
+  </div>
+  <aside id="layers" hidden aria-label="Layers"></aside>
+  <aside id="inspector" hidden aria-label="Inspector"></aside>
+  <div id="extent" aria-label="Design extent"></div>
+  <div id="legend" aria-live="polite"></div>
+  <div id="north" title="Grid north (true north is 0.19° east of it)"><svg viewBox="-12 -12 24 24" width="30" height="30"><g id="northNeedle"><path d="M0,-9 L3.2,6 L0,3.6 L-3.2,6 Z" fill="none" stroke="#62665F" stroke-width="1"/><path d="M0,-9 L0,3.6 L-3.2,6 Z" fill="#62665F"/></g></svg><span>N</span></div>
+  <div id="readout" aria-live="off"></div>
+  <footer id="foot"><a href="https://github.com/kaiyankay/planting-intelligence/blob/main/docs/main-mall/SOURCE_MANIFEST.md" target="_blank" rel="noopener">Sources</a></footer>
+</div>
+<div id="boot" aria-live="polite"><b>Planting Intelligence</b><p>Loading the site model<span></span></p></div>
+<script type="module" src="src/site/app.js"></script>
+</body>
+</html>

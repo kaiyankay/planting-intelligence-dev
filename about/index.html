@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/device.js"></script>
+<link rel="stylesheet" href="../assets/device.css">
+<meta name="description" content="Planting Intelligence: why planting design needs its own tool, and how one works on a real site, UBC Main Mall, from site analysis to a plant-by-plant layout.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Planting Intelligence · About</title>
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/r2.css">
+<link rel="stylesheet" href="css/cd.css">
+<link rel="stylesheet" href="css/present.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/chapter.css">
+<link rel="stylesheet" href="css/devices.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#workflow">Planting Intelligence</a>
+  <nav aria-label="Pages"></nav>
+  <div class="right">
+    <button type="button" class="go-present" data-do="present" title="Presentation Mode (P)">Present</button>
+    <button type="button" data-open="notes" title="Speaker notes (N)">Notes</button>
+    <button type="button" data-open="refs" title="Sources (S)">Sources</button>
+    <a href="https://kaiyankay.github.io/planting-intelligence/" target="_blank" rel="noopener">Tool ↗</a>
+  </div>
+</header>
+
+<main id="deck">
+  <section class="scene" id="workflow" data-scene aria-label="01 Workflow"></section>
+  <section class="scene" id="review" data-scene aria-label="02 Iteration"></section>
+  <section class="scene" id="tools" data-scene aria-label="03 Design Methods"></section>
+  <section class="scene" id="knowledge" data-scene aria-label="04 Design Knowledge"></section>
+  <section class="scene" id="llm" data-scene aria-label="05 LLM Integration"></section>
+  <section class="scene" id="demo" data-scene aria-label="06 Demonstration"></section>
+  <section class="scene" id="conclusion" data-scene aria-label="07 Conclusion"></section>
+</main>
+
+<div class="pageno num" aria-hidden="true"></div>
+<div class="paused-mark" aria-live="polite"></div>
+<div class="present" role="group" aria-label="Presentation"><div class="dots" role="group" aria-label="Steps on this page"></div><button type="button" data-do="toggle"></button><button type="button" data-do="end" title="Final board of this page (E)"></button><button type="button" data-do="replay" title="Replay this page (R)"></button></div>
+<div class="blank" hidden></div>
+
+<aside class="notes" aria-label="Speaker notes and sources">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <div class="tabs"><button type="button" data-mode="notes">Notes</button><button type="button" data-mode="refs">Sources</button></div>
+  <div class="body"></div>
+</aside>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

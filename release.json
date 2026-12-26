@@ -1,0 +1,11 @@
+{
+ "product": "Planting Intelligence",
+ "version": "1.0.1",
+ "commit": "de86f20a36a0710505d48fd3bb18c6a78207f7fa",
+ "built": "2026-12-26T05:12:13.213Z",
+ "tool": "https://kaiyankay.github.io/planting-intelligence/",
+ "example": "https://kaiyankay.github.io/planting-intelligence/example/",
+ "about": "https://kaiyankay.github.io/planting-intelligence/about/",
+ "exampleCheckpoint": "cf_final_main_mall (sha1 1caaebb8c9d665d077b5d3a5f1d5f5b93070fb9a)",
+ "liveAI": "not available on this site: it needs the local backend (tools/ai_backend)"
+}
